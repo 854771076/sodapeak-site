@@ -6,24 +6,25 @@ Next.js 网站，复刻参考站的 10 个公开页面；Refine 管理内容，S
 
 | 入口 | 地址 |
 | --- | --- |
-| 正式域名 | [sodapeak.com](https://sodapeak.com)（已绑定，等待 DNS 解析） |
+| 正式域名 | [sodapeak.xyz](https://sodapeak.xyz)（已绑定，等待 DNS 解析） |
 | 备用访问地址 | [sodapeak-site.vercel.app](https://sodapeak-site.vercel.app) |
-| 管理后台 | [进入后台](https://sodapeak.com/admin)（DNS 生效前使用 [备用入口](https://sodapeak-site.vercel.app/admin)） |
+| 管理后台 | [进入后台](https://sodapeak.xyz/admin)（DNS 生效前使用 [备用入口](https://sodapeak-site.vercel.app/admin)） |
 | GitHub 公开仓库 | [854771076/sodapeak-site](https://github.com/854771076/sodapeak-site) |
 | 需求规格 Issue | [Issue #1](https://github.com/854771076/sodapeak-site/issues/1) |
 | Vercel 项目 | [awsless-projects/sodapeak-site](https://vercel.com/awsless-projects/sodapeak-site) |
 
-2026-12-09 已完成：全站复刻、真实 Supabase 接入、Refine 后台、私有图片预览与发布、GitHub 推送、CI 检查及 Vercel 部署。已绑定 `sodapeak.com` 与 `www.sodapeak.com`，正式环境的站点地址设为 `https://sodapeak.com`，等待域名管理员配置下列 DNS。
+2026-12-09 已完成：全站复刻、真实 Supabase 接入、Refine 后台、私有图片预览与发布、GitHub 推送、CI 检查及 Vercel 部署。已绑定 `sodapeak.xyz` 与 `www.sodapeak.xyz`，正式环境的站点地址设为 `https://sodapeak.xyz`，等待域名管理员配置下列 DNS。
 
 已按要求创建项目管理员并单独交付账密；仓库不保存登录凭据。管理员邮箱目前为占位地址，无法接收邮件，后续应换成可接收邮件的地址。新增 Supabase 账户需要先按下文授予本项目成员权限。邮件邀请/重置的正式回调地址待配置，普通密码登录已完成测试。
 
 ## 自有域名 DNS
 
-在 Cloudflare 的 `sodapeak.com` DNS 页面添加或修改以下记录，代理状态均选 **仅 DNS（灰云）**，TTL 使用自动。以下目标来自 Vercel 对当前项目的实际推荐值。
+在域名服务商（当前 nameserver 为 GoDaddy）的 `sodapeak.xyz` DNS 页面添加或修改以下记录，TTL 使用默认值。以下目标来自 Vercel 对当前项目的实际推荐值。
 
 | 类型 | 名称 | 目标 |
 | --- | --- | --- |
-| CNAME | `@` | `b78999092c6a1c37.vercel-dns-017.com` |
+| A | `@` | `216.198.79.1` |
+| A | `@` | `64.29.17.1` |
 | CNAME | `www` | `b78999092c6a1c37.vercel-dns-017.com` |
 
 将同名的旧网站 A、AAAA 或 CNAME 记录替换为上表配置，保留邮箱等其他记录；无需更换 nameserver。`www` 在 Vercel 配置为 308 跳转到主域名。DNS 生效并通过 Vercel 校验后使用正式域名，生效前继续使用备用地址。
