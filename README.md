@@ -2,19 +2,76 @@
 
 Next.js 网站，复刻参考站的 10 个公开页面；Refine 管理内容，Supabase 提供数据库、登录和图片存储。
 
+## 在线地址与交付状态
+
+| 入口 | 地址 |
+| --- | --- |
+| 网站 | [sodapeak-site.vercel.app](https://sodapeak-site.vercel.app) |
+| 管理后台 | [进入后台](https://sodapeak-site.vercel.app/admin) |
+| 独立验收预览 | [Preview](https://sodapeak-site-jnzte2ly8-awsless-projects.vercel.app)（保留 Vercel 访问保护） |
+| GitHub 私有仓库 | [854771076/sodapeak-site](https://github.com/854771076/sodapeak-site) |
+| 需求规格 Issue | [Issue #1](https://github.com/854771076/sodapeak-site/issues/1) |
+| Vercel 项目 | [awsless-projects/sodapeak-site](https://vercel.com/awsless-projects/sodapeak-site) |
+
+2026-12-09 已完成：全站复刻、真实 Supabase 接入、Refine 后台、私有图片预览与发布、GitHub 推送、CI 检查及 Vercel 部署。部署状态经 CLI inspect 确认为 Ready；页面功能在本地使用真实 Supabase 完成验收。尚未绑定自有域名。
+
+**正式管理员邮箱按要求留待配置，没有默认登录账号或密码。** 打开后台会进入登录页；使用已有 Supabase 账户也需要先按下文授予本项目成员权限。邮件邀请/重置的正式回调地址待配置，普通密码登录已完成测试。
+
+## 功能与架构
+
+| 模块 | 已实现功能 |
+| --- | --- |
+| 公开网站 | 10 个页面、原站字体与图片、桌面/手机布局、FAQ、购买链接、404、SEO、sitemap、robots |
+| 页面管理 | 可视化选择文字、桌面/手机预览、页面标题与搜索摘要 |
+| 共享内容 | 产品、套餐价格、客户评价、FAQ、购买目标、支持邮箱、图片引用 |
+| 素材库 | 上传、检索、替代文本、私有签名预览、发布转公开、删除保护 |
+| 发布工作流 | 保存草稿、登录后预览、确认发布、版本检查、发布历史与操作记录 |
+| 权限 | Supabase Auth、项目成员表、数据库 RLS、Storage 隔离、撤销成员后限制旧会话 |
+
+技术栈：Next.js App Router、React、TypeScript、Refine、Supabase Auth/Postgres/Storage，GitHub Actions 验收，Vercel 托管。所有页面通过共享模板与内容字段渲染；参考站原始样式、图片及字体随仓库保存，运行时不加载参考站脚本。
+
+网站渲染只读取 `site_state` 中的已发布快照；后台编辑独立的草稿表。管理员保存后可在 `/preview` 查看，点击“发布网站”才更新公开页面。HTML 输出经过清洗，网站运行不使用服务角色密钥。
+
 ## 本地运行
 
 需要 Node.js 22.18+、npm 和 Chrome（浏览器验收）。
 
+首次克隆后安装依赖：
+
 ```sh
+git clone https://github.com/854771076/sodapeak-site.git
+cd sodapeak-site
 npm ci
-cp .env.example .env.local
+```
+
+首次配置环境文件（PowerShell）：
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+macOS/Linux 使用 `cp .env.example .env.local`。已有 `.env.local` 时保留原文件，避免覆盖已配置的连接。按下表填写配置后启动：
+
+```sh
 npm run dev
 ```
 
 打开 `http://localhost:3000`，后台入口 `http://localhost:3000/admin`。
 
 本机 `.env.local` 已连接用户指定的「通用项目」，其中密钥不会提交。`SUPABASE_CONTENT_ENABLED=true` 时公开页面读取已发布快照；设为 `false` 可浏览随代码保存的初始版本。
+
+| 环境变量 | 用途与配置 |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | 本地 `http://localhost:3000`；Production 使用正式网站地址 |
+| `NEXT_PUBLIC_SUPABASE_URL` | 通用项目 API URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | 项目 publishable key，供浏览器与服务器 RLS 请求使用 |
+| `NEXT_PUBLIC_SUPABASE_SCHEMA` | `sodapeak` |
+| `NEXT_PUBLIC_STORAGE_PUBLIC_BUCKET` | `sodapeak-public` |
+| `NEXT_PUBLIC_STORAGE_PRIVATE_BUCKET` | `sodapeak-private` |
+| `SUPABASE_CONTENT_ENABLED` | 已初始化数据库使用 `true` |
+| `SUPABASE_SERVICE_ROLE_KEY` | 仅本地初始化、管理员授权和集成验收使用；不上传 Vercel |
+
+新机器需从项目维护者处取得环境配置；GitHub 仓库不提供密钥。不连接 Supabase 时可浏览初始页面，管理后台需有效配置才能使用。
 
 ## 已接入资源
 
@@ -27,7 +84,18 @@ npm run dev
 | 私有草稿 bucket | `sodapeak-private` |
 | 初始内容 | 10 个页面、38 个内容分组、20 张素材 |
 
-公开页面：`/`、`/ingredients`、`/benefits`、`/reviews`、`/contact`、`/terms`、`/privacy`、`/cookie`、`/disclaimer`、`/about/editorial-research-team`。
+| 页面 | 路径 |
+| --- | --- |
+| 首页 | `/` |
+| 成分 | `/ingredients` |
+| 功效 | `/benefits` |
+| 评价 | `/reviews` |
+| 联系方式 | `/contact` |
+| 服务条款 | `/terms` |
+| 隐私政策 | `/privacy` |
+| Cookie 政策 | `/cookie` |
+| 免责声明 | `/disclaimer` |
+| 编辑团队 | `/about/editorial-research-team` |
 
 ## 管理员配置
 
@@ -42,6 +110,16 @@ npm run admin:grant -- admin@example.com
 撤销权限：在 Supabase SQL Editor 执行 `update sodapeak.admin_members set enabled = false where user_id = '<目标 UUID>';`。已有会话的下一次读写也受 RLS 限制。
 
 管理员可编辑所有页面的文字与 SEO 信息、共享套餐/评价/FAQ、购买链接和支持邮箱，上传和选择图片、修改替代文本、预览草稿、确认发布及查看记录。页面管理提供桌面/手机可视化编辑。公开网站仅展示已发布快照。
+
+## 日常内容维护
+
+1. 登录后台，进入“页面管理”或对应内容分组。
+2. 修改文字、SEO 或图片选择，点击“保存草稿”。共享字段会影响所有引用它的页面。
+3. 打开“预览草稿”，核对桌面与手机效果。预览需要有效管理员会话。
+4. 点击“发布网站”并确认，所有已保存草稿形成同一个新版本。
+5. 在“发布与记录”查看发布时间与近期操作。多人同时发布发生版本冲突时，刷新并重新核对。
+
+图片先在“素材库”上传，再到“页面图片”分组选择替换；图片说明在素材库维护。已公开素材保留用于历史版本，不支持直接删除。历史记录当前只供查看，恢复历史内容需要维护者核对后重新发布。
 
 ## 数据与发布
 
@@ -64,4 +142,49 @@ npm run test:e2e
 
 浏览器测试涵盖全部页面的桌面/手机布局、FAQ、404、草稿发布、图片与权限隔离。配置本地服务角色密钥时会创建并清理本任务的独立测试账户；不要对已有运营内容的环境随意运行会修改草稿的集成测试。
 
-部署步骤及环境变量见 [部署说明](docs/deployment.md)。参考站与本地截图保存在 `docs/visual/`，需求规格见 [规格文档](docs/sodapeak-replica-spec.md)。
+本次验收：本地 28 项浏览器/真实 Supabase 测试与 4 项安全单元测试全部通过，类型检查和生产构建通过，运行依赖漏洞扫描为 0。GitHub CI 已通过；CI 不配置共享项目密钥，因此仅运行公开页面验收，跳过真实权限集成测试。完整证据见 [验收记录](docs/verification.md)。
+
+| 命令 | 作用 |
+| --- | --- |
+| `npm run dev` | 本地开发 |
+| `npm run build` / `npm start` | 构建并运行生产模式 |
+| `npm run typecheck` | 类型检查 |
+| `npm test` | HTML 与链接安全测试 |
+| `npm run test:e2e` | Chrome 浏览器验收 |
+| `npm run seed` | 仅新环境首次导入 |
+| `npm run admin:grant -- <邮箱或 UUID>` | 授予已存在账户项目管理员权限 |
+| `npm run capture` | 重新抓取参考站；会覆盖初始模板，需先检查差异，不会自动写入线上数据 |
+
+浏览器测试需要 Chrome；CI 固定使用 Ubuntu 24.04。`capture` 额外需要 agent-browser CLI。
+
+GitHub 分支为 `codex/sodapeak-site`，已连接 Vercel 自动部署。代码更改提交并推送后，在 GitHub Actions 和 Vercel 项目中确认检查与部署状态；后台内容更新使用“发布网站”，无需推送 Git。独立验收部署可运行：
+
+```sh
+vercel deploy --environment preview --scope awsless-projects --yes --no-wait
+```
+
+Vercel 环境变量已配置。修改 `NEXT_PUBLIC_` 参数后需要重新构建。不要从该仓库向共享 Supabase 执行 reset 或全量配置推送。详细步骤、迁移历史与回退方式见 [部署说明](docs/deployment.md)。
+
+## 文件导航与排查
+
+| 位置 | 内容 |
+| --- | --- |
+| `src/app/` | 公开路由、后台、预览、Auth 回调与管理员 API |
+| `src/components/admin/` | Refine 管理工作台 |
+| `src/lib/` | Supabase 客户端、鉴权、渲染与 HTML 清洗 |
+| `src/data/initial-site.json` | 初始页面模板与内容 |
+| `public/` | 参考站图片、字体与样式 |
+| `supabase/migrations/` | 本应用的三个独立迁移 |
+| `scripts/` | 初始化、管理员授权与参考站抓取 |
+| `tests/` | 安全测试和浏览器集成验收 |
+
+| 现象 | 检查方式 |
+| --- | --- |
+| 能登录但提示无管理员权限 | 检查 `admin_members` 是否存在该 Auth 用户且 `enabled=true` |
+| 保存后网站没有变化 | 先查看草稿预览，再确认发布；保存不会直接更新公开内容 |
+| 数据读取失败或 schema 不存在 | 核对项目配置、`sodapeak` 的 Data API 暴露和迁移应用状态 |
+| 图片上传失败 | 检查文件为有效 PNG/JPG/WebP/GIF、大小不超过 10 MB，以及成员权限 |
+| 重置邮件链接不可用 | 追加本应用 `/auth/callback` 到 Auth 允许地址，保留其他应用配置 |
+| 本机 Vercel API 超时 | 让终端继承 Windows 已配置的系统代理，具体见部署说明 |
+
+参考站与本地截图见 [视觉记录](docs/visual/)，后台预览见 [工作台截图](docs/visual/admin-overview.png)；截图包含验收期间随后已清理的测试数据。完整需求见 [规格文档](docs/sodapeak-replica-spec.md)。
