@@ -34,7 +34,7 @@ Next.js 网站，复刻参考站的 10 个公开页面；Refine 管理内容，S
 
 ## 本地运行
 
-需要 Node.js 22.18+、npm 和 Chrome（浏览器验收）。
+需要 Node.js 24.x、npm 和 Chrome（浏览器验收）。本地验收、CI 与 Vercel 统一使用 Node.js 24.x。
 
 首次克隆后安装依赖：
 
@@ -137,6 +137,7 @@ npm run admin:grant -- admin@example.com
 npm run typecheck
 npm test
 npm run build
+npm run test:production
 npm run test:e2e
 ```
 
@@ -151,6 +152,7 @@ npm run test:e2e
 | `npm run typecheck` | 类型检查 |
 | `npm test` | HTML 与链接安全测试 |
 | `npm run test:e2e` | Chrome 浏览器验收 |
+| `npm run test:production` | 启动构建产物，在禁止原生 require(ESM) 的环境下检查全部公开页面、登录页与 404；可用 `SMOKE_BASE_URL` 检查远程站点 |
 | `npm run seed` | 仅新环境首次导入 |
 | `npm run admin:grant -- <邮箱或 UUID>` | 授予已存在账户项目管理员权限 |
 | `npm run capture` | 重新抓取参考站；会覆盖初始模板，需先检查差异，不会自动写入线上数据 |

@@ -13,6 +13,12 @@
 | GitHub CI（Ubuntu 24.04） | 全部检查通过；权限集成测试只在本地运行 |
 | Vercel 网站与 Preview 构建 | CLI inspect 确认 Ready；未抓取线上 URL |
 
+## 线上错误回归（2026-12-09）
+
+用户反馈线上出现 `This page couldn’t load`。实际请求确认首页 HTTP 500；运行日志显示 `sanitize-html` 原生加载 ESM 依赖 `htmlparser2` 时抛出 `ERR_REQUIRE_ESM`。此前开发服务器与构建检查没有覆盖部署运行时的模块加载约束。
+
+新增 `npm run test:production`，以 `--no-experimental-require-module` 启动生产构建产物，复现同一首页 500 和依赖加载错误；移除 `sanitize-html` 的外部加载配置、由 Next.js 打包后，全部 10 个公开页面、登录页与 404 检查通过。该检查已加入 CI，并固定 CI/部署 Node.js 为 24.x。
+
 浏览器测试覆盖 10 个公开页面的 1440px 桌面与 390px 手机宽度、图片加载、无横向溢出、canonical、FAQ 点击与键盘交互、购买链接、404、站点地图与 robots。
 
 后台验收覆盖登录、保存共享内容、私有预览、确认发布、公开页面更新与退出登录；另覆盖 iframe 可视化文字编辑、SEO 保存、图片上传与说明编辑、选择图片、签名预览、发布复制及已公开图片删除保护。

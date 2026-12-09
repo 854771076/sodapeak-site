@@ -9,7 +9,7 @@
 - 验收 Preview：https://sodapeak-site-jnzte2ly8-awsless-projects.vercel.app
 - 规格 Issue：https://github.com/854771076/sodapeak-site/issues/1
 
-Preview 保留 Vercel 默认访问保护。未绑定自有域名。根据部署技能要求，线上验收只读取平台构建状态，没有抓取部署 URL；页面功能和真实 Supabase 集成已在本地完成验收。
+Preview 保留 Vercel 默认访问保护。未绑定自有域名。首次交付仅检查了构建状态；后续线上错误排查增加了实际 HTTP 页面验收，构建 Ready 不再单独作为页面可用的依据。
 
 ## GitHub
 
@@ -20,6 +20,8 @@ GitHub Actions 中没有配置共享 Supabase 服务密钥；权限集成测试�
 ## Vercel
 
 已创建项目 `awsless-projects/sodapeak-site`，连接 GitHub 仓库并配置下表中的六个 Supabase 参数用于 Preview 和 Production，未配置服务角色密钥。框架为 Next.js，安装命令 `npm ci`，构建命令 `npm run build`。
+
+`package.json` 将 Node.js 主版本固定为 `24.x`，与 CI 保持一致。HTML 清洗库通过 Next.js 打包，避免外部 CommonJS 模块在函数运行环境中原生 require ESM 依赖。CI 在构建后执行 `npm run test:production`，通过实际启动产物检测该兼容性。
 
 当前 CLI 会将新项目首次部署自动分配到 Production；后续验收部署显式使用 `--environment preview`。正式自有域名尚未配置。
 
