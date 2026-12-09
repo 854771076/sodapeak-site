@@ -2,7 +2,14 @@
 
 ## 交付状态
 
-截至 2026-12-09，应用已实现并接入「通用项目」。正式管理员按要求留待配置。GitHub 私有仓库已创建并推送，Vercel 项目已连接，构建状态见平台交付记录。
+截至 2026-12-09，应用已实现并接入「通用项目」。正式管理员按要求留待配置。GitHub 私有仓库已创建并推送，GitHub CI 已通过。Vercel 网站部署与独立 Preview 经 CLI inspect 确认均为 Ready。
+
+- 网站：https://sodapeak-site.vercel.app
+- 后台：https://sodapeak-site.vercel.app/admin
+- 验收 Preview：https://sodapeak-site-jnzte2ly8-awsless-projects.vercel.app
+- 规格 Issue：https://github.com/854771076/sodapeak-site/issues/1
+
+Preview 保留 Vercel 默认访问保护。未绑定自有域名。根据部署技能要求，线上验收只读取平台构建状态，没有抓取部署 URL；页面功能和真实 Supabase 集成已在本地完成验收。
 
 ## GitHub
 
@@ -26,7 +33,7 @@ GitHub Actions 中没有配置共享 Supabase 服务密钥；权限集成测试�
 | `NEXT_PUBLIC_STORAGE_PUBLIC_BUCKET` | `sodapeak-public` |
 | `NEXT_PUBLIC_STORAGE_PRIVATE_BUCKET` | `sodapeak-private` |
 | `SUPABASE_CONTENT_ENABLED` | `true` |
-| `NEXT_PUBLIC_SITE_URL` | 正式域名；Preview 可省略，使用 Vercel 分配的部署 URL |
+| `NEXT_PUBLIC_SITE_URL` | Production 已设置 `https://sodapeak-site.vercel.app`；Preview 省略，使用 Vercel 分配的部署 URL |
 
 不要向 Vercel 添加 `SUPABASE_SERVICE_ROLE_KEY`。该应用运行不需要它。更改 `NEXT_PUBLIC_` 配置后重新构建。
 
