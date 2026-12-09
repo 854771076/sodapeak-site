@@ -6,16 +6,27 @@ Next.js 网站，复刻参考站的 10 个公开页面；Refine 管理内容，S
 
 | 入口 | 地址 |
 | --- | --- |
-| 网站 | [sodapeak-site.vercel.app](https://sodapeak-site.vercel.app) |
-| 管理后台 | [进入后台](https://sodapeak-site.vercel.app/admin) |
-| 独立验收预览 | [Preview](https://sodapeak-site-jnzte2ly8-awsless-projects.vercel.app)（保留 Vercel 访问保护） |
-| GitHub 私有仓库 | [854771076/sodapeak-site](https://github.com/854771076/sodapeak-site) |
+| 正式域名 | [sodapeak.com](https://sodapeak.com)（已绑定，等待 DNS 解析） |
+| 备用访问地址 | [sodapeak-site.vercel.app](https://sodapeak-site.vercel.app) |
+| 管理后台 | [进入后台](https://sodapeak.com/admin)（DNS 生效前使用 [备用入口](https://sodapeak-site.vercel.app/admin)） |
+| GitHub 公开仓库 | [854771076/sodapeak-site](https://github.com/854771076/sodapeak-site) |
 | 需求规格 Issue | [Issue #1](https://github.com/854771076/sodapeak-site/issues/1) |
 | Vercel 项目 | [awsless-projects/sodapeak-site](https://vercel.com/awsless-projects/sodapeak-site) |
 
-2026-12-09 已完成：全站复刻、真实 Supabase 接入、Refine 后台、私有图片预览与发布、GitHub 推送、CI 检查及 Vercel 部署。部署状态经 CLI inspect 确认为 Ready；页面功能在本地使用真实 Supabase 完成验收。尚未绑定自有域名。
+2026-12-09 已完成：全站复刻、真实 Supabase 接入、Refine 后台、私有图片预览与发布、GitHub 推送、CI 检查及 Vercel 部署。已绑定 `sodapeak.com` 与 `www.sodapeak.com`，正式环境的站点地址设为 `https://sodapeak.com`，等待域名管理员配置下列 DNS。
 
-**正式管理员邮箱按要求留待配置，没有默认登录账号或密码。** 打开后台会进入登录页；使用已有 Supabase 账户也需要先按下文授予本项目成员权限。邮件邀请/重置的正式回调地址待配置，普通密码登录已完成测试。
+已按要求创建项目管理员并单独交付账密；仓库不保存登录凭据。管理员邮箱目前为占位地址，无法接收邮件，后续应换成可接收邮件的地址。新增 Supabase 账户需要先按下文授予本项目成员权限。邮件邀请/重置的正式回调地址待配置，普通密码登录已完成测试。
+
+## 自有域名 DNS
+
+在 Cloudflare 的 `sodapeak.com` DNS 页面添加或修改以下记录，代理状态均选 **仅 DNS（灰云）**，TTL 使用自动。以下目标来自 Vercel 对当前项目的实际推荐值。
+
+| 类型 | 名称 | 目标 |
+| --- | --- | --- |
+| CNAME | `@` | `b78999092c6a1c37.vercel-dns-017.com` |
+| CNAME | `www` | `b78999092c6a1c37.vercel-dns-017.com` |
+
+将同名的旧网站 A、AAAA 或 CNAME 记录替换为上表配置，保留邮箱等其他记录；无需更换 nameserver。`www` 在 Vercel 配置为 308 跳转到主域名。DNS 生效并通过 Vercel 校验后使用正式域名，生效前继续使用备用地址。
 
 ## 功能与架构
 
@@ -99,7 +110,7 @@ npm run dev
 
 ## 管理员配置
 
-按用户要求，正式管理员邮箱暂未指定；没有默认账号密码。先在该 Supabase 项目的 Auth 中创建或邀请账户，再在受信任的本地环境运行：
+新增管理员时，先在该 Supabase 项目的 Auth 中创建或邀请账户，再在受信任的本地环境运行：
 
 ```sh
 npm run admin:grant -- admin@example.com
@@ -129,7 +140,7 @@ npm run admin:grant -- admin@example.com
 
 新图片先进入私有 bucket；被草稿引用的图片在发布时复制到公开 bucket。未使用的私有图片不会进入公开快照，已公开图片禁止通过后台删除。发布使用数据库事务和版本检查，保留历史版本及操作记录。
 
-购买按钮保留参考站的外部目标，后台可以修改；本站不处理订单、支付或客户账户。参考页面含保健品宣传及第三方引用，交付保留其内容，未额外验证这些宣传。
+已按要求将所有对外 HTTP(S) 跳转（包含购买按钮与原参考资料链接）统一替换为 `https://trk0y7c.com/c?p=3696&o=8182&cr=13531&s2=hh`，同时更新初始数据、草稿和已发布版本。站内导航、图片与邮件链接保持各自用途。购买目标仍可在后台修改。本站不处理订单、支付或客户账户。参考页面含保健品宣传，未额外验证这些宣传。
 
 ## 检查与部署
 
