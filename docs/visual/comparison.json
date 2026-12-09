@@ -1,0 +1,106 @@
+[
+  {
+    "label": "reference",
+    "width": 1440,
+    "screenshot": "docs/visual/reference-1440.png",
+    "font": "\"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "headingFont": "\"Space Grotesk\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "heading": {
+      "x": 148,
+      "y": 282.3909606933594,
+      "width": 573.390625,
+      "height": 470.3125305175781
+    },
+    "hero": {
+      "x": 0,
+      "y": 132.296875,
+      "width": 1440,
+      "height": 1346.15625
+    },
+    "image": {
+      "x": 787.6842651367188,
+      "y": 545.1539916992188,
+      "width": 504.28302001953125,
+      "height": 494.30816650390625
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "label": "local",
+    "width": 1440,
+    "screenshot": "docs/visual/local-1440.png",
+    "font": "\"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "headingFont": "\"Space Grotesk\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "heading": {
+      "x": 148,
+      "y": 282.390625,
+      "width": 573.390625,
+      "height": 470.3125
+    },
+    "hero": {
+      "x": 0,
+      "y": 132.296875,
+      "width": 1440,
+      "height": 1346.15625
+    },
+    "image": {
+      "x": 784.4306030273438,
+      "y": 545.7734375,
+      "width": 507.51141357421875,
+      "height": 497.6053466796875
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "label": "reference",
+    "width": 390,
+    "screenshot": "docs/visual/reference-390.png",
+    "font": "\"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "headingFont": "\"Space Grotesk\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "heading": {
+      "x": 28,
+      "y": 350.7216491699219,
+      "width": 334,
+      "height": 308.6562805175781
+    },
+    "hero": {
+      "x": 0,
+      "y": 199.78125,
+      "width": 390,
+      "height": 1755.953125
+    },
+    "image": {
+      "x": 22.422149658203125,
+      "y": 1554.4111328125,
+      "width": 339.5533752441406,
+      "height": 332.904541015625
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "label": "local",
+    "width": 390,
+    "screenshot": "docs/visual/local-390.png",
+    "font": "\"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "headingFont": "\"Space Grotesk\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "heading": {
+      "x": 28,
+      "y": 349.875,
+      "width": 334,
+      "height": 308.65625
+    },
+    "hero": {
+      "x": 0,
+      "y": 199.78125,
+      "width": 390,
+      "height": 1755.953125
+    },
+    "image": {
+      "x": 21.893898010253906,
+      "y": 1524.6932373046875,
+      "width": 340.0767517089844,
+      "height": 333.439208984375
+    },
+    "horizontalOverflow": false
+  }
+]

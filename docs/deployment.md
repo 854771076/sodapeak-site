@@ -1,0 +1,51 @@
+# 部署与维护
+
+## 交付状态
+
+截至 2026-12-09，应用已在本地实现并接入「通用项目」。正式管理员按要求留待配置。GitHub 远程仓库和 Vercel 部署状态由交付验收记录更新；当前不可将本地运行等同于已上线。
+
+## GitHub
+
+准备在当前登录账户 `854771076` 下创建私有仓库 `sodapeak-site`。首次推送前确认目标仓库，代码不包含 `.env.local`、服务密钥、测试 trace 或浏览器会话。仓库包含锁文件及 CI，CI 运行类型检查、HTML 安全测试、构建及公开页面浏览器测试。
+
+GitHub Actions 中没有配置共享 Supabase 服务密钥；权限集成测试只在维护者本地执行。若后续配置 CI 集成测试，应使用独立测试项目。
+
+## Vercel
+
+导入 GitHub 仓库，框架选择 Next.js，Node.js 选择 22.x，安装命令 `npm ci`，构建命令 `npm run build`。先创建 Preview 部署，验收后再提升为 Production。
+
+需要配置的环境变量：
+
+| 变量 | 值 |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | 通用项目的 API URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | 项目的 publishable key |
+| `NEXT_PUBLIC_SUPABASE_SCHEMA` | `sodapeak` |
+| `NEXT_PUBLIC_STORAGE_PUBLIC_BUCKET` | `sodapeak-public` |
+| `NEXT_PUBLIC_STORAGE_PRIVATE_BUCKET` | `sodapeak-private` |
+| `SUPABASE_CONTENT_ENABLED` | `true` |
+| `NEXT_PUBLIC_SITE_URL` | 正式域名；Preview 可省略，使用 Vercel 分配的部署 URL |
+
+不要向 Vercel 添加 `SUPABASE_SERVICE_ROLE_KEY`。该应用运行不需要它。更改 `NEXT_PUBLIC_` 配置后重新构建。
+
+在共享 Supabase Auth 的 URL Configuration 中追加本应用 `/auth/callback` 的允许地址；保留其他应用地址与原 Site URL。密码登录不依赖邮件回调，邀请和重置邮件需正确配置回调。应在 Auth 模板中使用 token_hash 回调，或使用本应用支持的 PKCE code 回调。后台重置密码入口为 `/admin/update-password`。
+
+## 迁移记录
+
+已执行：
+
+1. `20261209085731_sodapeak_initial.sql`：专用 schema、表、RLS、发布函数、Storage buckets 与隔离策略。
+2. `20261209090635_expose_sodapeak_schema.sql`：追加 Data API 的 schema，保留原列表。
+3. `20261209093058_published_media_boundary.sql`：公开快照排除私有素材元数据。
+
+这些 SQL 通过受认证的远程 query 执行，尚未登记共享项目的 CLI migration history。不要通过本仓库的迁移列表覆盖共享项目历史。如团队要求登记，先核对远程历史，再仅标记上述三个版本，保留其他应用记录。
+
+向全新项目应用时按文件顺序运行 SQL；检查其原有 Storage 策略不会扩大这两个 bucket 的权限。完成后填写 `.env.local`，运行 `npm run seed`，再将内容开关设为 `true`。
+
+## 回退与管理
+
+代码部署可以回退到前一 Vercel 部署。数据快照在 `sodapeak.releases` 保存，生产回退应由维护者核对历史内容后通过新版本重新发布。后台当前仅展示历史记录，不提供一键恢复。
+
+停用应用时先撤销其管理员成员资格并移除部署。若确需移除数据，单独备份 `sodapeak`、`sodapeak_private` 与两个专用 bucket；仅删除这两个 bucket 及本应用策略，然后移除本应用 schema，并从现有 Data API 列表中移除 `sodapeak`。不要重置共享数据库、删除共享 Auth 用户或替换其他 schema 的 API 配置。
+
+Vercel API 在本次环境多次出现连接超时，若部署尚未完成，需网络恢复后使用已登录 CLI 继续；无需重新创建 Supabase 资源或重复导入。
