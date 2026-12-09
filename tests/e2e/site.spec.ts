@@ -84,6 +84,7 @@ test('unknown routes return 404 and sitemap covers all ten public pages', async 
 });
 
 test('anonymous administrator endpoints cannot read or mutate content', async ({ request }) => {
+  test.skip(!url || !key, 'Supabase connection is not configured');
   expect((await request.get('/api/admin/session')).status()).toBe(401);
   expect((await request.post('/api/admin/publish', { headers: { Origin: 'http://localhost:3000' }, data: { revision: 1 } })).status()).toBe(401);
   expect((await request.post('/api/admin/publish', { headers: { Origin: 'https://untrusted.example' }, data: { revision: 1 } })).status()).toBe(403);

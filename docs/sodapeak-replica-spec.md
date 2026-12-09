@@ -1,8 +1,8 @@
 # SodaPeak 全站复刻与管理后台规格
 
-状态：用户已回复“开始”授权实现；全站与后台已落地并接入通用 Supabase 的专用 schema。Issue 待 GitHub 仓库配置后发布。
+状态：用户已回复“开始”授权实现；全站与后台已落地并接入通用 Supabase 的专用 schema。规格已发布为 GitHub 仓库 `854771076/sodapeak-site` 的 Issue #1。
 整理日期：2026-12-09（Asia/Shanghai）。
-目标标签：`ready-for-agent`；目标 Issue 仓库尚未配置。
+目标标签：`ready-for-agent`；目标 Issue 仓库：`854771076/sodapeak-site`。
 
 ## Problem Statement
 
