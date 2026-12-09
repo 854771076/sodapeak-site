@@ -28,3 +28,11 @@ test('URL validation rejects disguised schemes, protocol-relative URLs and crede
 test('Plain text and attribute output is escaped', () => {
   assert.equal(escapeHtml('<img src="x">&'), '&lt;img src=&quot;x&quot;&gt;&amp;');
 });
+
+test('Video controls survive sanitizing while unsafe sources and event handlers are removed', () => {
+  const result = cleanHtml('<video controls playsinline preload="metadata" poster="https://storage.example/poster.jpg" onerror="alert(1)"><source src="https://storage.example/index.m3u8" type="application/vnd.apple.mpegurl"><source src="javascript:alert(1)"></video>');
+  assert.match(result, /<video[^>]*controls/);
+  assert.match(result, /playsinline/);
+  assert.match(result, /https:\/\/storage\.example\/index\.m3u8/);
+  assert.doesNotMatch(result, /onerror|javascript:/);
+});

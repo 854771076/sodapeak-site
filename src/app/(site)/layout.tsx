@@ -5,6 +5,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <link rel="stylesheet" href="/fonts.css" />
     <link rel="stylesheet" href="/reference.css" />
     <link rel="stylesheet" href="/replica.css" />
+    <link rel="stylesheet" href="/vsl.css" />
     <a className="skip-link" href="#site-content">Skip to content</a>
     {children}
     <SiteInteractions />

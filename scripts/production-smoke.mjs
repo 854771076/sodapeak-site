@@ -5,7 +5,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 const run = promisify(execFile);
 const origin = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:3100';
-const paths = ['/', '/ingredients', '/benefits', '/reviews', '/contact', '/terms', '/privacy', '/cookie', '/disclaimer', '/about/editorial-research-team'];
+const paths = ['/', '/ingredients', '/benefits', '/reviews', '/contact', '/terms', '/privacy', '/cookie', '/disclaimer', '/about/editorial-research-team', '/spk-pv-bk-vsl1-l9-cl1'];
 let server;
 let output = '';
 

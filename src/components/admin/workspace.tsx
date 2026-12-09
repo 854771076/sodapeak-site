@@ -8,6 +8,7 @@ import { privateBucket } from '@/lib/config';
 import type { ContentRecord, ContentField, MediaAsset, SitePage } from '@/lib/types';
 
 const categoryNames: Record<string, string> = {
+  vsl: '视频推广落地页',
   hero: '首屏介绍', editorial: '作者与编辑信息', product: '产品信息', overview: '产品概述', whyChoose: '选择理由', howItWorks: '工作原理', mainBenefits: '产品功效', guarantee: '退款保证', ingredients: '成分信息', howToUse: '使用方法', whereToBuy: '购买说明', prosCons: '优缺点', faqs: '常见问题', featuredTier: '推荐套餐介绍', finalCta: '底部购买引导', infoSources: '参考来源', footerCopy: '页脚介绍', disclaimer: '免责声明', site: '站点设置', assets: '页面图片', packages: '套餐价格', testimonials: '客户评价',
 };
 const fieldNames: Record<string, string> = { eyebrow: '引导文字', subheadline: '副标题', primaryCtaText: '主要按钮文字', secondaryCtaText: '次要按钮文字', before: '标题前段', emphasis: '标题强调部分', after: '标题后段', author: '作者', lastUpdated: '最后审阅日期', name: '名称', intro: '介绍', title: '标题', description: '描述', question: '问题', answer: '答案', header: '套餐标题', quantity: '瓶数', supply: '供应天数', price: '单价', total: '总价', savings: '优惠说明', benefits: '包含权益', location: '地区', stars: '评分展示', text: '评价内容', orderUrl: '购买链接', supportEmail: '支持邮箱', domain: '站点名称', roleParagraph: '作用说明' };

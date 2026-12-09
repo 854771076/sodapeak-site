@@ -72,12 +72,12 @@ test('FAQ responds to click and keyboard, and purchase links retain their destin
   await expect(page.locator('a[href="/#how"]').first()).toBeAttached();
 });
 
-test('unknown routes return 404 and sitemap covers all ten public pages', async ({ page, request }) => {
+test('unknown routes return 404 and sitemap covers all eleven public pages', async ({ page, request }) => {
   const response = await page.goto('/this-page-does-not-exist');
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('link', { name: 'Back to homepage' })).toBeVisible();
   const xml = await (await request.get('/sitemap.xml')).text();
-  expect((xml.match(/<loc>/g) || []).length).toBe(10);
+  expect((xml.match(/<loc>/g) || []).length).toBe(11);
   expect(xml).not.toContain('/admin');
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('Disallow: /admin');
@@ -129,6 +129,23 @@ test('revoking membership blocks the next write using the existing session token
     const result = await admin.rpc('publish_site', { expected_revision: 1 });
     expect(result.error).toBeTruthy();
   } finally { await service.from('admin_members').update({ enabled: true }).eq('user_id', adminId); }
+});
+
+test('administrator can find the VSL page, preview it and inspect its editable video URL', async ({ page }) => {
+  test.skip(!integration, 'Supabase integration credentials not configured');
+  test.setTimeout(90000);
+  await page.goto('/admin/login');
+  await page.getByLabel('邮箱地址').fill(email);
+  await page.getByLabel('登录密码').fill(password);
+  await page.getByRole('button', { name: '登录后台', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '今天，更新一点好内容。' })).toBeVisible({ timeout: 30000 });
+  await page.getByRole('button', { name: '页面管理' }).click();
+  const row = page.locator('tr').filter({ hasText: 'SodaPeak Video Presentation & Discount Packages' });
+  await row.getByRole('button', { name: '编辑页面', exact: true }).click();
+  await expect(page.frameLocator('iframe').locator('.vsl-video')).toBeAttached();
+  await page.getByRole('button', { name: '视频推广落地页', exact: true }).click();
+  await page.locator('.record-item').first().click();
+  await expect(page.getByLabel('视频地址（本站 Storage HLS）', { exact: true })).toHaveValue(/storage\/v1\/object\/public\/sodapeak-public\/site\/vsl/);
 });
 
 test('administrator can save a draft, preview it, publish, and sign out', async ({ page, request }) => {

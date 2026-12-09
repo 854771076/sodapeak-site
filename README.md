@@ -1,19 +1,19 @@
 # SodaPeak 网站与管理后台
 
-Next.js 网站，复刻参考站的 10 个公开页面；Refine 管理内容，Supabase 提供数据库、登录和图片存储。
+Next.js 网站，包含参考站的 10 个公开页面及新增视频推广落地页；Refine 管理内容，Supabase 提供数据库、登录和图片存储。
 
 ## 在线地址与交付状态
 
 | 入口 | 地址 |
 | --- | --- |
-| 正式域名 | [sodapeak.xyz](https://sodapeak.xyz)（已绑定，等待 DNS 解析） |
+| 正式域名 | [sodapeak.xyz](https://sodapeak.xyz)（已绑定且 DNS 验证通过） |
 | 备用访问地址 | [sodapeak-site.vercel.app](https://sodapeak-site.vercel.app) |
-| 管理后台 | [进入后台](https://sodapeak.xyz/admin)（DNS 生效前使用 [备用入口](https://sodapeak-site.vercel.app/admin)） |
+| 管理后台 | [进入后台](https://sodapeak.xyz/admin)（[备用入口](https://sodapeak-site.vercel.app/admin)） |
 | GitHub 公开仓库 | [854771076/sodapeak-site](https://github.com/854771076/sodapeak-site) |
 | 需求规格 Issue | [Issue #1](https://github.com/854771076/sodapeak-site/issues/1) |
 | Vercel 项目 | [awsless-projects/sodapeak-site](https://vercel.com/awsless-projects/sodapeak-site) |
 
-2026-12-09 已完成：全站复刻、真实 Supabase 接入、Refine 后台、私有图片预览与发布、GitHub 推送、CI 检查及 Vercel 部署。已绑定 `sodapeak.xyz` 与 `www.sodapeak.xyz`，正式环境的站点地址设为 `https://sodapeak.xyz`，等待域名管理员配置下列 DNS。
+2026-12-09 已完成：全站复刻、真实 Supabase 接入、Refine 后台、私有图片预览与发布、GitHub 推送、CI 检查及 Vercel 部署。已绑定 `sodapeak.xyz` 与 `www.sodapeak.xyz`，正式环境的站点地址设为 `https://sodapeak.xyz`，DNS 验证已通过，下列记录作为维护参考。
 
 已按要求创建项目管理员并单独交付账密；仓库不保存登录凭据。管理员邮箱目前为占位地址，无法接收邮件，后续应换成可接收邮件的地址。新增 Supabase 账户需要先按下文授予本项目成员权限。邮件邀请/重置的正式回调地址待配置，普通密码登录已完成测试。
 
@@ -33,7 +33,7 @@ Next.js 网站，复刻参考站的 10 个公开页面；Refine 管理内容，S
 
 | 模块 | 已实现功能 |
 | --- | --- |
-| 公开网站 | 10 个页面、原站字体与图片、桌面/手机布局、FAQ、购买链接、404、SEO、sitemap、robots |
+| 公开网站 | 11 个页面、原站字体与图片、桌面/手机布局、FAQ、购买链接、404、SEO、sitemap、robots |
 | 页面管理 | 可视化选择文字、桌面/手机预览、页面标题与搜索摘要 |
 | 共享内容 | 产品、套餐价格、客户评价、FAQ、购买目标、支持邮箱、图片引用 |
 | 素材库 | 上传、检索、替代文本、私有签名预览、发布转公开、删除保护 |
@@ -94,7 +94,7 @@ npm run dev
 | 内部权限函数 schema | `sodapeak_private` |
 | 公开素材 bucket | `sodapeak-public` |
 | 私有草稿 bucket | `sodapeak-private` |
-| 初始内容 | 10 个页面、38 个内容分组、20 张素材 |
+| 初始内容 | 11 个页面、39 个内容分组、31 张素材；视频另存 HLS 分片 |
 
 | 页面 | 路径 |
 | --- | --- |
@@ -108,6 +108,7 @@ npm run dev
 | Cookie 政策 | `/cookie` |
 | 免责声明 | `/disclaimer` |
 | 编辑团队 | `/about/editorial-research-team` |
+| 视频推广落地页 | `/spk-pv-bk-vsl1-l9-cl1` |
 
 ## 管理员配置
 
@@ -135,7 +136,7 @@ npm run admin:grant -- admin@example.com
 
 ## 数据与发布
 
-迁移位于 `supabase/migrations/`，只操作本应用 schema、两个专用 bucket 及相关策略；暴露 schema 的迁移保留原有 Data API schema。当前共享项目已应用这三份 SQL。不要向此共享项目执行数据库 reset 或批量 db push。
+迁移位于 `supabase/migrations/`，只操作本应用 schema、两个专用 bucket 及相关策略；暴露 schema 的迁移保留原有 Data API schema。当前共享项目已应用前三份 SQL，并通过 Storage API 应用了第四份文件中的专用 bucket 格式设置。不要向此共享项目执行数据库 reset 或批量 db push。
 
 `npm run seed` 仅供新环境首次导入，已有发布内容时会拒绝执行。服务角色密钥仅用于本地初始化和授予权限，网站运行、上传和发布均使用当前管理员身份及 RLS，Vercel 不需要该密钥。
 
@@ -155,7 +156,7 @@ npm run test:e2e
 
 浏览器测试涵盖全部页面的桌面/手机布局、FAQ、404、草稿发布、图片与权限隔离。配置本地服务角色密钥时会创建并清理本任务的独立测试账户；不要对已有运营内容的环境随意运行会修改草稿的集成测试。
 
-本次验收：本地 28 项浏览器/真实 Supabase 测试与 4 项安全单元测试全部通过，类型检查和生产构建通过，运行依赖漏洞扫描为 0。GitHub CI 已通过；CI 不配置共享项目密钥，因此仅运行公开页面验收，跳过真实权限集成测试。完整证据见 [验收记录](docs/verification.md)。
+首次交付验收：本地 28 项浏览器/真实 Supabase 测试与 4 项安全单元测试全部通过，类型检查和生产构建通过，运行依赖漏洞扫描为 0。GitHub CI 已通过；CI 不配置共享项目密钥，因此仅运行公开页面验收，跳过真实权限集成测试。完整证据见 [验收记录](docs/verification.md)。
 
 | 命令 | 作用 |
 | --- | --- |
@@ -188,7 +189,7 @@ Vercel 环境变量已配置。修改 `NEXT_PUBLIC_` 参数后需要重新构建
 | `src/lib/` | Supabase 客户端、鉴权、渲染与 HTML 清洗 |
 | `src/data/initial-site.json` | 初始页面模板与内容 |
 | `public/` | 参考站图片、字体与样式 |
-| `supabase/migrations/` | 本应用的三个独立迁移 |
+| `supabase/migrations/` | 本应用的四个独立迁移 |
 | `scripts/` | 初始化、管理员授权与参考站抓取 |
 | `tests/` | 安全测试和浏览器集成验收 |
 
@@ -202,3 +203,15 @@ Vercel 环境变量已配置。修改 `NEXT_PUBLIC_` 参数后需要重新构建
 | 本机 Vercel API 超时 | 让终端继承 Windows 已配置的系统代理，具体见部署说明 |
 
 参考站与本地截图见 [视觉记录](docs/visual/)，后台预览见 [工作台截图](docs/visual/admin-overview.png)；截图包含验收期间随后已清理的测试数据。完整需求见 [规格文档](docs/sodapeak-replica-spec.md)。
+
+## 手机适配与视频落地页
+
+全站联系邮箱为 `contact@customercs.com`。手机端提供折叠导航、44px 以上的主要触摸目标、可换行按钮与邮箱、单列套餐及更易阅读的文字；支持横屏、键盘操作及减少动态效果。
+
+视频页：[打开落地页](https://sodapeak.xyz/spk-pv-bk-vsl1-l9-cl1)。页面新增 44 个共享字段和 11 张素材，可在后台的「页面管理」或「视频推广落地页」编辑。4 个购买按钮均使用共享返佣地址，首次打开即可查看购买区。
+
+新增 1002 个资源对象保存在 `sodapeak-public/site/vsl/20261209/`：989 个视频分片、完整播放清单、11 张图片及 1 个字体。视频约 65 分 56 秒，浏览器按需加载分片；Safari 使用原生 HLS，其他支持的浏览器按需加载 hls.js。页面不加载原站播放器、支付页面或追踪脚本。
+
+本次更新已通过类型检查、生产构建、5 项安全测试、11 个公开路由的生产冒烟检查，以及公开页面回归、手机导航、视频播放与末尾跳转、后台页面预览和视频字段读取检查。视频页浏览器测试同时验证所有远程资源请求均来自本站 Storage，4 个外部购买链接均为指定返佣地址。
+
+`scripts/import-vsl-assets.mjs` 使用本地服务密钥导入资源，可通过 `ASSET_PROXY` 指定下载代理；`.vsl-cache/` 保存可恢复的导入进度，不提交 Git。`scripts/publish-vsl-page.mjs` 默认仅生成初始数据，明确传入 `--publish` 才发布新页面；已有线上页面时拒绝覆盖。导入资源的公开 URL 清单在 `src/data/vsl-assets.json`。

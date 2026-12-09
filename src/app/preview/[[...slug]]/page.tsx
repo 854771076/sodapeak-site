@@ -26,5 +26,5 @@ export default async function PreviewPage({ params }: { params: Promise<{ slug?:
   }));
   let html = renderPage(page, { pages, content: c.data as ContentRecord[], media }, previewAssets);
   html = html.replace(/href="\/(?!\/)([^"#]*)/g, (full, target: string) => target.startsWith('preview') ? full : `href="/preview/${target}`);
-  return <><link rel="stylesheet" href="/fonts.css" /><link rel="stylesheet" href="/reference.css" /><link rel="stylesheet" href="/replica.css" /><div style={{ padding: '10px 20px', background: '#ffeebd', color: '#302400', textAlign: 'center', position: 'relative', zIndex: 101 }}>草稿预览 · 仅管理员可见 · <a href="/admin">返回后台</a></div><div dangerouslySetInnerHTML={{ __html: html }} /><SiteInteractions /></>;
+  return <><link rel="stylesheet" href="/fonts.css" /><link rel="stylesheet" href="/reference.css" /><link rel="stylesheet" href="/replica.css" /><link rel="stylesheet" href="/vsl.css" /><div style={{ padding: '10px 20px', background: '#ffeebd', color: '#302400', textAlign: 'center', position: 'relative', zIndex: 101 }}>草稿预览 · 仅管理员可见 · <a href="/admin">返回后台</a></div><div dangerouslySetInnerHTML={{ __html: html }} /><SiteInteractions /></>;
 }

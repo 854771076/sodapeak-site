@@ -17,12 +17,14 @@ export function cleanHtml(html: string) {
   const safeStyle = /^(?!.*(?:url\s*\(|expression\s*\(|@import|javascript:|behavior\s*:|-moz-binding)).*$/i;
   const styleProperties = ['color', 'background', 'background-color', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing', 'text-align', 'text-transform', 'text-decoration', 'text-shadow', 'display', 'position', 'top', 'bottom', 'left', 'right', 'z-index', 'width', 'height', 'min-width', 'min-height', 'max-width', 'max-height', 'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'border', 'border-top', 'border-right', 'border-bottom', 'border-left', 'border-color', 'border-width', 'border-style', 'border-radius', 'box-shadow', 'box-sizing', 'opacity', 'overflow', 'overflow-x', 'overflow-y', 'object-fit', 'aspect-ratio', 'vertical-align', 'flex', 'flex-direction', 'flex-wrap', 'align-items', 'align-self', 'justify-content', 'gap', 'row-gap', 'column-gap', 'grid-template-columns', 'grid-column', 'transform', 'white-space', 'list-style', 'list-style-type', 'pointer-events'];
   return sanitizeHtml(html, {
-    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'del', 'ins', 'img', 'button', 'details', 'summary', 'svg', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'g', 'defs', 'lineargradient', 'stop', 'text'],
+    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'del', 'ins', 'img', 'button', 'details', 'summary', 'video', 'source', 'svg', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'g', 'defs', 'lineargradient', 'stop', 'text'],
     allowedAttributes: {
       '*': ['class', 'id', 'style', 'title', 'role', 'aria-*', 'data-studio-path', 'data-cms-*', 'hidden', 'tabindex'],
       a: ['href', 'target', 'rel'],
       img: ['src', 'alt', 'width', 'height', 'loading', 'decoding', 'fetchpriority'],
       button: ['type', 'disabled', 'aria-expanded', 'aria-controls'],
+      video: ['controls', 'playsinline', 'preload', 'poster', 'width', 'height'],
+      source: ['src', 'type'],
       details: ['open'],
       svg: ['viewBox', 'viewbox', 'width', 'height', 'fill', 'stroke', 'stroke-width', 'xmlns', 'aria-hidden'],
       path: ['d', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'fill-rule', 'clip-rule'],
