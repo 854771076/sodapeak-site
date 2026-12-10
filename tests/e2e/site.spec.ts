@@ -140,7 +140,7 @@ test('administrator can find the VSL page, preview it and inspect its editable v
   await page.getByRole('button', { name: '登录后台', exact: true }).click();
   await expect(page.getByRole('heading', { name: '今天，更新一点好内容。' })).toBeVisible({ timeout: 30000 });
   await page.getByRole('button', { name: '页面管理' }).click();
-  const row = page.locator('tr').filter({ hasText: 'SodaPeak Video Presentation & Discount Packages' });
+  const row = page.locator('tr').filter({ hasText: '/spk-pv-bk-vsl1-l9-cl1' });
   await row.getByRole('button', { name: '编辑页面', exact: true }).click();
   await expect(page.frameLocator('iframe').locator('.vsl-video')).toBeAttached();
   await page.getByRole('button', { name: '视频推广落地页', exact: true }).click();

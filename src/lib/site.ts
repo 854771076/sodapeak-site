@@ -44,5 +44,9 @@ export function renderPage(page: SitePage, snapshot: SiteSnapshot, previewAssets
   if (email && email !== 'support@sodapeak-gummies.us') html = html.replaceAll('support@sodapeak-gummies.us', escapeHtml(email));
   html = html.replaceAll('https://sodapeak-gummies.us', siteUrl);
   html = html.replace(/href="([^"#]+)\/#/g, 'href="$1#');
+  const videoPage = snapshot.pages.find(item => item.id === 'spk-pv-bk-vsl1-l9-cl1');
+  if (videoPage && page.id !== videoPage.id && !html.includes(`href="${videoPage.path}"`)) {
+    html = html.replace(/(<footer\b[\s\S]*?<nav\b[^>]*>)/i, `$1<a href="${escapeHtml(videoPage.path)}">Video &amp; Packages</a>`);
+  }
   return cleanHtml(html);
 }
