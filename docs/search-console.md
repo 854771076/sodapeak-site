@@ -25,4 +25,8 @@
 
 本次没有配置虚构评价、评分或疗效结构化数据。后续应继续维护真实、可验证且有自己价值的内容，避免复制内容成为长期的收录限制。
 
+## www 域名解析
+
+2026-12-13 审计时，公开 DNS 查询显示 `www.sodapeak.xyz` 不存在；主域名正常。Vercel 中已经设置 `www` 向主域名返回 308，需在当前 DNS 服务商 GoDaddy 处补一条 `CNAME`：主机名 `www`，值 `b78999092c6a1c37.vercel-dns-017.com`，TTL 默认。该值来自本项目 Vercel Domain Configuration API 的推荐记录。不要更换 nameserver 或删除主域名的 A 记录、邮箱 MX/TXT。解析生效后再检查 `https://www.sodapeak.xyz/` 是否直接跳转到 `https://sodapeak.xyz/`。
+
 参考：Google Search Essentials 技术要求 https://developers.google.com/search/docs/essentials/technical ；站点验证 https://support.google.com/webmasters/answer/9008080 ；站点地图 https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap 。

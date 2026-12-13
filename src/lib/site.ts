@@ -43,7 +43,13 @@ export function renderPage(page: SitePage, snapshot: SiteSnapshot, previewAssets
   const email = fields['site.supportEmail']?.value;
   if (email && email !== 'support@sodapeak-gummies.us') html = html.replaceAll('support@sodapeak-gummies.us', escapeHtml(email));
   html = html.replaceAll('https://sodapeak-gummies.us', siteUrl);
-  html = html.replace(/href="([^"#]+)\/#/g, 'href="$1#');
+  html = html.replaceAll('sodapeak-gummies.us', escapeHtml(new URL(siteUrl).hostname));
+  html = html.replace(/href="(\/[^"?#]*)\/([?#][^"]*)?"/g, 'href="$1$2"');
+  if (html.includes('class="site-header-inner"') && html.includes('class="site-nav"') && html.includes('class="nav-cta"')) {
+    html = html.replace('class="site-header-inner"', 'class="site-header-inner mobile-nav-ready"');
+    html = html.replace('class="site-nav"', 'id="site-navigation" class="site-nav"');
+    html = html.replace(/(<a\b[^>]*class="nav-cta"[^>]*>[\s\S]*?<\/a>)/i, '$1<button type="button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>');
+  }
   const videoPage = snapshot.pages.find(item => item.id === 'spk-pv-bk-vsl1-l9-cl1');
   if (videoPage && page.id !== videoPage.id && !html.includes(`href="${videoPage.path}"`)) {
     html = html.replace(/(<footer\b[\s\S]*?<nav\b[^>]*>)/i, `$1<a href="${escapeHtml(videoPage.path)}">Video &amp; Packages</a>`);

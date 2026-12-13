@@ -1,0 +1,44 @@
+[
+  {
+    "family": "IBM Plex Sans",
+    "weight": 400,
+    "url": "/fonts/optimized/font-0-e93b8ddf8be4.woff2",
+    "bytes": 69952
+  },
+  {
+    "family": "IBM Plex Sans",
+    "weight": 500,
+    "url": "/fonts/optimized/font-1-8c7da1237b3d.woff2",
+    "bytes": 76404
+  },
+  {
+    "family": "IBM Plex Sans",
+    "weight": 600,
+    "url": "/fonts/optimized/font-2-f308ee363326.woff2",
+    "bytes": 76604
+  },
+  {
+    "family": "IBM Plex Sans",
+    "weight": 700,
+    "url": "/fonts/optimized/font-3-27e28e015e3b.woff2",
+    "bytes": 69420
+  },
+  {
+    "family": "Space Grotesk",
+    "weight": 500,
+    "url": "/fonts/optimized/font-4-9dd700d173b6.woff2",
+    "bytes": 26364
+  },
+  {
+    "family": "Space Grotesk",
+    "weight": 600,
+    "url": "/fonts/optimized/font-5-6d8c7986c13b.woff2",
+    "bytes": 26396
+  },
+  {
+    "family": "Space Grotesk",
+    "weight": 700,
+    "url": "/fonts/optimized/font-6-e0f106bbd065.woff2",
+    "bytes": 25592
+  }
+]

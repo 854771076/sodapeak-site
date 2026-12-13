@@ -3,6 +3,7 @@ import { AccessError, requireAdmin } from '@/lib/auth';
 import { renderPage } from '@/lib/site';
 import { privateBucket } from '@/lib/config';
 import { SiteInteractions } from '@/components/site-interactions';
+import { PageStyles } from '@/components/page-styles';
 import type { ContentRecord, MediaAsset, SitePage } from '@/lib/types';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: '草稿预览', robots: { index: false, follow: false } };
@@ -26,5 +27,5 @@ export default async function PreviewPage({ params }: { params: Promise<{ slug?:
   }));
   let html = renderPage(page, { pages, content: c.data as ContentRecord[], media }, previewAssets);
   html = html.replace(/href="\/(?!\/)([^"#]*)/g, (full, target: string) => target.startsWith('preview') ? full : `href="/preview/${target}`);
-  return <><link rel="stylesheet" href="/fonts.css" /><link rel="stylesheet" href="/reference.css" /><link rel="stylesheet" href="/replica.css" /><link rel="stylesheet" href="/vsl.css" /><div style={{ padding: '10px 20px', background: '#ffeebd', color: '#302400', textAlign: 'center', position: 'relative', zIndex: 101 }}>草稿预览 · 仅管理员可见 · <a href="/admin">返回后台</a></div><div dangerouslySetInnerHTML={{ __html: html }} /><SiteInteractions /></>;
+  return <><PageStyles video={page.id === 'spk-pv-bk-vsl1-l9-cl1'} /><div style={{ padding: '10px 20px', background: '#ffeebd', color: '#302400', textAlign: 'center', position: 'relative', zIndex: 101 }}>草稿预览 · 仅管理员可见 · <a href="/admin">返回后台</a></div><div dangerouslySetInnerHTML={{ __html: html }} /><SiteInteractions /></>;
 }

@@ -1,0 +1,303 @@
+{
+  "origin": "https://sodapeak.xyz",
+  "measuredAt": "2026-12-13T04:16:25.894Z",
+  "viewport": "390x844",
+  "fieldMetrics": "not measured; Search Console/CrUX access not configured",
+  "skill": {
+    "repository": "https://github.com/coreyhaines31/marketingskills",
+    "path": "skills/seo-audit",
+    "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+    "license": "MIT",
+    "version": "2.3.1"
+  },
+  "pages": [
+    {
+      "url": "https://sodapeak.xyz/",
+      "status": 200,
+      "canonical": "https://sodapeak.xyz/",
+      "title": "SodaPeak Gummies | Ingredients, Benefits & Buying Guide",
+      "description": "Explore SodaPeak Gummies ingredients, product information, customer feedback and bottle packages. Watch the presentation and find support details.",
+      "h1": [
+        "Tired of feeling drained? Reclaim your energy, stamina, and confidence with Soda Peak Gummies."
+      ],
+      "missingImageDimensions": 0,
+      "missingAlt": 0,
+      "overflow": false,
+      "ttfbMs": 468,
+      "schemaTypes": [
+        "WebSite",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://sodapeak.xyz/ingredients",
+      "status": 200,
+      "canonical": "https://sodapeak.xyz/ingredients",
+      "title": "SodaPeak Gummies Ingredients | Formula Guide",
+      "description": "Browse the listed SodaPeak Gummies ingredients and their roles in the formula. Review product information and precautions before choosing a supplement.",
+      "h1": [
+        "Every ingredient, meaningfully dosed and researched."
+      ],
+      "missingImageDimensions": 0,
+      "missingAlt": 0,
+      "overflow": false,
+      "ttfbMs": 220,
+      "schemaTypes": [
+        "WebSite",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://sodapeak.xyz/benefits",
+      "status": 200,
+      "canonical": "https://sodapeak.xyz/benefits",
+      "title": "SodaPeak Gummies Benefits | Product Information",
+      "description": "Learn about the advertised benefits of SodaPeak Gummies, directions and expectations. Individual experiences vary; supplements do not replace medical care.",
+      "h1": [
+        "What Soda Peak Gummies actually does for your wellness."
+      ],
+      "missingImageDimensions": 0,
+      "missingAlt": 0,
+      "overflow": false,
+      "ttfbMs": 214,
+      "schemaTypes": [
+        "WebSite",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://sodapeak.xyz/reviews",
+      "status": 200,
+      "canonical": "https://sodapeak.xyz/reviews",
+      "title": "SodaPeak Gummies Reviews | Customer Feedback",
+      "description": "Read the customer feedback presented on our SodaPeak Gummies information site. Compare experiences and product details; individual results may vary.",
+      "h1": [
+        "Real stories from real people using Soda Peak Gummies."
+      ],
+      "missingImageDimensions": 0,
+      "missingAlt": 0,
+      "overflow": false,
+      "ttfbMs": 236,
+      "schemaTypes": [
+        "WebSite",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://sodapeak.xyz/contact",
+      "status": 200,
+      "canonical": "https://sodapeak.xyz/contact",
+      "title": "Contact SodaPeak | Support & Website Inquiries",
+      "description": "Contact contact@customercs.com for inquiries about this SodaPeak information site. Find guidance for product questions, orders and retailer support.",
+      "h1": [
+        "For product support, contact the official Soda Peak Gummies team."
+      ],
+      "missingImageDimensions": 0,
+      "missingAlt": 0,
+      "overflow": false,
+      "ttfbMs": 316,
+      "schemaTypes": [
+        "WebSite",
+        "ContactPage"
+      ]
+    },
+    {
+      "url": "https://sodapeak.xyz/terms",
+      "status": 200,
+      "canonical": "https://sodapeak.xyz/terms",
+      "title": "Terms of Use | SodaPeak",
+      "description": "Read the terms for using the SodaPeak information website, including content, external links, affiliate purchases and limitations of liability.",
+      "h1": [
+        "Terms & Conditions for sodapeak-gummies.us"
+      ],
+      "missingImageDimensions": 0,
+      "missingAlt": 0,
+      "overflow": false,
+      "ttfbMs": 220,
+      "schemaTypes": [
+        "WebSite",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://sodapeak.xyz/privacy",
+      "status": 200,
+      "canonical": "https://sodapeak.xyz/privacy",
+      "title": "Privacy Policy | SodaPeak",
+      "description": "Learn how the SodaPeak information website handles personal information, site usage data and privacy inquiries. Review your privacy choices.",
+      "h1": [
+        "Privacy Policy for sodapeak-gummies.us"
+      ],
+      "missingImageDimensions": 0,
+      "missingAlt": 0,
+      "overflow": false,
+      "ttfbMs": 232,
+      "schemaTypes": [
+        "WebSite",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://sodapeak.xyz/cookie",
+      "status": 200,
+      "canonical": "https://sodapeak.xyz/cookie",
+      "title": "Cookie Policy | SodaPeak",
+      "description": "Find information about cookies on the SodaPeak website, their purposes and how to manage your cookie preferences in your browser.",
+      "h1": [
+        "Cookie Policy for sodapeak-gummies.us"
+      ],
+      "missingImageDimensions": 0,
+      "missingAlt": 0,
+      "overflow": false,
+      "ttfbMs": 214,
+      "schemaTypes": [
+        "WebSite",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://sodapeak.xyz/disclaimer",
+      "status": 200,
+      "canonical": "https://sodapeak.xyz/disclaimer",
+      "title": "Affiliate & Medical Disclaimer | SodaPeak",
+      "description": "Read the SodaPeak website's affiliate disclosure and medical disclaimer. Learn about retailer purchases, supplement information and individual results.",
+      "h1": [
+        "Disclaimer"
+      ],
+      "missingImageDimensions": 0,
+      "missingAlt": 0,
+      "overflow": false,
+      "ttfbMs": 215,
+      "schemaTypes": [
+        "WebSite",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://sodapeak.xyz/about/editorial-research-team",
+      "status": 200,
+      "canonical": "https://sodapeak.xyz/about/editorial-research-team",
+      "title": "About Our Editorial Research Team | SodaPeak",
+      "description": "Learn about the editorial team behind this SodaPeak information site and its approach to product information, ingredient research and customer feedback.",
+      "h1": [
+        "Editorial Research Team"
+      ],
+      "missingImageDimensions": 0,
+      "missingAlt": 0,
+      "overflow": false,
+      "ttfbMs": 224,
+      "schemaTypes": [
+        "WebSite",
+        "AboutPage"
+      ]
+    },
+    {
+      "url": "https://sodapeak.xyz/spk-pv-bk-vsl1-l9-cl1",
+      "status": 200,
+      "canonical": "https://sodapeak.xyz/spk-pv-bk-vsl1-l9-cl1",
+      "title": "SodaPeak Video Presentation | Bottle Packages & Prices",
+      "description": "Watch the SodaPeak video presentation and compare 2, 3 and 6 bottle packages, listed prices, shipping and guarantee information before visiting the retailer.",
+      "h1": [
+        "The Horse Soda TrickDiscovery Behind 3.4Inches in 9 Days"
+      ],
+      "missingImageDimensions": 0,
+      "missingAlt": 0,
+      "overflow": false,
+      "ttfbMs": 411,
+      "schemaTypes": [
+        "WebSite",
+        "WebPage"
+      ]
+    }
+  ],
+  "nonCanonicalInternalPaths": [
+    "/ingredients/",
+    "/benefits/",
+    "/reviews/",
+    "/contact/",
+    "/disclaimer/"
+  ],
+  "redirects": [
+    [
+      {
+        "url": "http://sodapeak.xyz/",
+        "status": 308,
+        "location": "https://sodapeak.xyz/"
+      },
+      {
+        "url": "https://sodapeak.xyz/",
+        "status": 200,
+        "location": null
+      }
+    ],
+    [
+      {
+        "url": "https://www.sodapeak.xyz/",
+        "error": "apiRequestContext.get: Client network socket disconnected before secure TLS connection was established",
+        "status": "not measured"
+      }
+    ],
+    [
+      {
+        "url": "https://sodapeak.xyz/ingredients/",
+        "status": 308,
+        "location": "/ingredients"
+      },
+      {
+        "url": "https://sodapeak.xyz/ingredients",
+        "status": 200,
+        "location": null
+      }
+    ]
+  ],
+  "history": [
+    {
+      "width": 390,
+      "path": "/",
+      "returnsToReferrer": true
+    },
+    {
+      "width": 390,
+      "path": "/spk-pv-bk-vsl1-l9-cl1",
+      "returnsToReferrer": true
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "returnsToReferrer": true
+    },
+    {
+      "width": 1440,
+      "path": "/spk-pv-bk-vsl1-l9-cl1",
+      "returnsToReferrer": true
+    }
+  ],
+  "lighthouse": {
+    "version": "13.8.0",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "fetchTime": "2026-12-13T04:14:41.028Z",
+    "scores": {
+      "performance": 0.73,
+      "seo": 1
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 2599.5790000000006,
+        "display": "2.6 s"
+      },
+      "largest-contentful-paint": {
+        "value": 2599.5790000000006,
+        "display": "2.6 s"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.3204295395919404,
+        "display": "0.32"
+      },
+      "total-blocking-time": {
+        "value": 7,
+        "display": "10 ms"
+      }
+    }
+  }
+}

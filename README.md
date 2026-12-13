@@ -208,6 +208,10 @@ Vercel 环境变量已配置。修改 `NEXT_PUBLIC_` 参数后需要重新构建
 
 搜索收录开通、DNS 验证和站点地图提交步骤见 [搜索收录设置](docs/search-console.md)。页面标题与描述在后台页面管理中维护；公开页面包含 canonical、独立分享元数据与 WebSite/WebPage 结构化数据，站点地图同时列出图片和视频资源。
 
+本轮使用 MIT 开源 `coreyhaines31/marketingskills` 的 `seo-audit` skill 审查。审计范围、实测指标、修复和未测项目见 [SEO 审计报告](docs/seo/2026-12-13-audit.md)。`npm run seo:audit` 使用真实浏览器抓取 sitemap 中的公开页面、检查渲染后的 JSON-LD、链接、重定向和返回行为；可通过 `SEO_BASE_URL`、`SEO_REPORT`、`SEO_PROXY` 配置，默认匿名访问正式站并写入被 Git 忽略的 `.env.seo-audit.json`。不点击购买链接。
+
+字体保持原字形与字重，仅压缩为 WOFF2，使用内容哈希文件名和长期缓存。需要重新生成时先安装开发工具 `fonttools[woff]`，再运行 `python scripts/optimize-fonts.py`；日常开发、构建和部署无需 Python。原字体和 OFL 许可保留在 `public/fonts/`。
+
 全站联系邮箱为 `contact@customercs.com`。手机端提供折叠导航、44px 以上的主要触摸目标、可换行按钮与邮箱、单列套餐及更易阅读的文字；支持横屏、键盘操作及减少动态效果。
 
 视频页：[打开落地页](https://sodapeak.xyz/spk-pv-bk-vsl1-l9-cl1)。页面新增 44 个共享字段和 11 张素材，可在后台的「页面管理」或「视频推广落地页」编辑。4 个购买按钮均使用共享返佣地址，首次打开即可查看购买区。

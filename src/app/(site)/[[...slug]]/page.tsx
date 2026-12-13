@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getPublishedSite, renderPage } from '@/lib/site';
 import { siteUrl } from '@/lib/config';
 import { pageAssets, pageStructuredData, serializeStructuredData } from '@/lib/seo';
+import { PageStyles } from '@/components/page-styles';
 
 export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -31,5 +32,5 @@ export default async function SitePage({ params }: Props) {
   if (!page) notFound();
   const html = renderPage(page, payload);
   const structuredData = pageStructuredData(page, siteUrl, pageAssets(html, siteUrl).image);
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeStructuredData(structuredData) }} /><main id="site-content" dangerouslySetInnerHTML={{ __html: html }} /></>;
+  return <><PageStyles video={page.id === 'spk-pv-bk-vsl1-l9-cl1'} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeStructuredData(structuredData) }} /><main id="site-content" dangerouslySetInnerHTML={{ __html: html }} /></>;
 }

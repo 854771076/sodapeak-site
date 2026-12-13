@@ -15,6 +15,7 @@
     "test:e2e": "playwright test",
     "test:production": "node scripts/production-smoke.mjs",
     "capture": "node scripts/capture-reference.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
     "admin:grant": "node --env-file=.env.local scripts/grant-admin.mjs"
   },

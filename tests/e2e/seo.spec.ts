@@ -28,9 +28,41 @@ test('every public page exposes consistent crawlable metadata, structured data a
     expect(new URL(graph[1].url).href).toBe(new URL(canonical!).href);
     expect(graph[1].name).toBeDefined();
     if (path !== '/spk-pv-bk-vsl1-l9-cl1') expect(html).toContain('href="/spk-pv-bk-vsl1-l9-cl1"');
+    expect(html).not.toContain('sodapeak-gummies.us');
+    expect(html).not.toMatch(/href="\/(?:ingredients|benefits|reviews|contact|disclaimer)\/"/);
   }
   expect(titles.size).toBe(paths.length);
   expect(descriptions.size).toBe(paths.length);
+});
+
+test('navigation is collapsed before hydration and stays usable when JavaScript is disabled', async ({ browser }) => {
+  const blocked = await browser.newContext({ baseURL: process.env.E2E_BASE_URL || 'http://localhost:3000', viewport: { width: 390, height: 844 } });
+  const page = await blocked.newPage();
+  await page.route('**/_next/static/**', route => route.abort());
+  await page.goto('/');
+  await expect(page.locator('.site-nav')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeVisible();
+  expect((await page.locator('.site-header').boundingBox())!.height).toBeLessThan(90);
+  await blocked.close();
+  const noScript = await browser.newContext({ baseURL: process.env.E2E_BASE_URL || 'http://localhost:3000', javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const fallback = await noScript.newPage();
+  await fallback.goto('/');
+  await expect(fallback.locator('.site-nav')).toBeVisible();
+  await expect(fallback.locator('.mobile-menu-toggle')).toBeHidden();
+  await noScript.close();
+});
+
+test('pages load only their stylesheet family and compressed fonts', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('link[rel="stylesheet"][href="/reference-0.css"]')).toBeAttached();
+  await expect(page.locator('link[href="/vsl.css"]')).toHaveCount(0);
+  await expect(page.locator('link[href="/reference.css"]')).toHaveCount(0);
+  const fontUrls = await page.locator('link[as="font"]').evaluateAll(links => links.map(link => link.getAttribute('href')));
+  expect(fontUrls.length).toBeGreaterThan(0);
+  for (const url of fontUrls) expect(url).toMatch(/\/fonts\/optimized\/.*\.woff2$/);
+  await page.goto('/spk-pv-bk-vsl1-l9-cl1');
+  await expect(page.locator('link[href="/vsl.css"]')).toBeAttached();
+  await expect(page.locator('link[href="/fonts.css"],link[href="/reference-0.css"]')).toHaveCount(0);
 });
 
 test('sitemap advertises published pages, images and our hosted video; private areas stay excluded', async ({ request }) => {
