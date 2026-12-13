@@ -61,7 +61,7 @@ test('pages load only their stylesheet family and compressed fonts', async ({ pa
   expect(fontUrls.length).toBeGreaterThan(0);
   for (const url of fontUrls) expect(url).toMatch(/\/fonts\/optimized\/.*\.woff2$/);
   await page.goto('/spk-pv-bk-vsl1-l9-cl1');
-  await expect(page.locator('link[href="/vsl.css"]')).toBeAttached();
+  await expect(page.locator('link[rel="stylesheet"][href="/vsl.css"]')).toBeAttached();
   await expect(page.locator('link[href="/fonts.css"],link[href="/reference-0.css"]')).toHaveCount(0);
 });
 
